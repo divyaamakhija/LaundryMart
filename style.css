@@ -1,0 +1,189 @@
+/* ── RESET ─────────────────────────────────────────────── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --blue:       #1a9be8;
+  --blue-dark:  #0e7fcb;
+  --bg-right:   #f0f7ff;
+  --text:       #1e293b;
+  --muted:      #64748b;
+  --border:     #dde6f0;
+  --white:      #ffffff;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg-right);
+  color: var(--text);
+}
+
+/* ── OUTER CONTAINER ───────────────────────────────────── */
+/* flexbox centres the card both vertically and horizontally */
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* ── CARD (wraps both halves) ──────────────────────────── */
+/* inner flex row: left image | right form */
+.container > .left-section,
+.container > .right-section {
+  height: 80vh;
+}
+
+/* ── LEFT SECTION ──────────────────────────────────────── */
+.left-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 45%;
+  background: var(--blue);
+  border-radius: 20px 0 0 20px;
+  overflow: hidden;
+}
+
+.side-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── RIGHT SECTION ─────────────────────────────────────── */
+.right-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 45%;
+  background: var(--bg-right);
+  border-radius: 0 20px 20px 0;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+}
+
+/* ── FORM BOX ──────────────────────────────────────────── */
+.form-box {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 80%;
+  max-width: 380px;
+  gap: 16px;
+}
+
+.form-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text);
+  text-align: center;
+}
+
+.form-subtitle {
+  font-size: 0.9rem;
+  color: var(--muted);
+  text-align: center;
+  margin-top: -8px;
+}
+
+/* ── INPUT GROUP ───────────────────────────────────────── */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.input-group label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.input-group input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-family: 'Poppins', sans-serif;
+  background: var(--white);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-group input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(26, 155, 232, 0.15);
+}
+
+.input-group input::placeholder {
+  color: #b0bec5;
+}
+
+/* ── FORGOT PASSWORD ───────────────────────────────────── */
+.forgot {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -8px;
+}
+
+.forgot a {
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.forgot a:hover {
+  color: var(--blue);
+}
+
+/* ── LOGIN BUTTON ──────────────────────────────────────── */
+.login-btn {
+  width: 100%;
+  padding: 15px;
+  background: var(--blue);
+  color: var(--white);
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 6px 20px rgba(26, 155, 232, 0.35);
+}
+
+.login-btn:hover {
+  background: var(--blue-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(26, 155, 232, 0.45);
+}
+
+.login-btn:active {
+  transform: translateY(0);
+}
+
+/* ── REGISTER TEXT ─────────────────────────────────────── */
+.register-text {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.register-text a {
+  color: var(--blue);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.register-text a:hover {
+  color: var(--blue-dark);
+}
